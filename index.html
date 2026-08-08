@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRPCS Client System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    body {
+      background-color: #090613;
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.25), transparent 60%),
+        radial-gradient(circle at 50% 80%, rgba(217, 70, 239, 0.15), transparent 50%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: #ffffff;
+    }
+
+    .card {
+      background: rgba(18, 12, 33, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 380px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(147, 51, 234, 0.2);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Logo & Header */
+    .logo-container {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: #e879f9;
+      border-bottom-color: #a855f7;
+      border-left-color: #a855f7;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    }
+
+    .logo-circle {
+      width: 76px;
+      height: 76px;
+      background: #140d28;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-text-inner {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #d8b4fe;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #a1a1aa;
+      margin-bottom: 12px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 1px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    .sub-title {
+      font-size: 13px;
+      color: #d1d5db;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    /* Auth Form */
+    .form-container {
+      width: 100%;
+    }
+
+    .auth-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .auth-badge {
+      background: rgba(168, 85, 247, 0.2);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .auth-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      width: 100%;
+      background: rgba(22, 16, 40, 0.9);
+      border: 1px solid #2e2349;
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .input-box::placeholder {
+      color: #6b7280;
+    }
+
+    .input-box:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.3);
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-group .input-box {
+      flex: 1;
+    }
+
+    .btn-get {
+      background: #1d1435;
+      color: #c084fc;
+      border: 1px solid #7e22ce;
+      padding: 0 20px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .btn-get:hover {
+      background: #7e22ce;
+      color: #ffffff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(90deg, #7e22ce 0%, #a855f7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 25px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+    }
+
+    /* Footer Text */
+    .instruction {
+      font-size: 11px;
+      color: #8b8a9d;
+      text-align: center;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo-container">
+      <div class="logo-ring"></div>
+      <div class="logo-circle">
+        <span class="logo-text-inner">MRPCS</span>
+      </div>
+    </div>
+
+    <h1 class="title">M R P C S</h1>
+    <div class="status-bar">
+      <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+      <span>Client System</span>
+    </div>
+    <p class="sub-title">เข้าสู่ระบบด้วยคีย์และรหัสอุปกรณ์</p>
+
+    <div class="form-container">
+      <div class="auth-header">
+        <span class="auth-badge">AUTH</span>
+        <span class="auth-title">เข้าสู่ระบบ</span>
+      </div>
+
+      <div class="form-group">
+        <label class="label">รหัสใช้งาน / Access Key</label>
+        <input type="text" class="input-box" placeholder="กด GET เพื่อดึง UDID ก่อน...">
+      </div>
+
+      <div class="form-group">
+        <label class="label">รหัสอุปกรณ์ / Device UDID</label>
+        <div class="input-group">
+          <input type="text" class="input-box" placeholder="กด GET uu iPhone (Safari)">
+          <button class="btn-get">GET</button>
+        </div>
+      </div>
+
+      <button class="btn-submit">เริ่มต้นใช้งาน</button>
+    </div>
+
+    <div class="instruction">
+      <p>ใส่คีย์ &rarr; กด GET uu iPhone/Safari &rarr; ติดตั้งโปรไฟล์ &rarr; กลับมาใช้งาน</p>
+      <p>* ห้ามกดใน LINE/Facebook หรือแอปอื่น ๆ &mdash; เปิดด้วย Safari</p>
+    </div>
+  </div>
+
+</body>
+</html>
