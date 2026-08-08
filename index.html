@@ -205,6 +205,10 @@
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-get:hover {
@@ -254,7 +258,7 @@
     </div>
     <p class="sub-title">เข้าสู่ระบบด้วยคีย์และรหัสอุปกรณ์</p>
 
-    <div class="form-container">
+    <form class="form-container" onsubmit="return false;">
       <div class="auth-header">
         <span class="auth-badge">AUTH</span>
         <span class="auth-title">เข้าสู่ระบบ</span>
@@ -268,19 +272,36 @@
       <div class="form-group">
         <label class="label">รหัสอุปกรณ์ / Device UDID</label>
         <div class="input-group">
-          <input type="text" class="input-box" placeholder="กด GET uu iPhone (Safari)">
-          <button class="btn-get">GET</button>
+          <!-- ช่องกรอก UDID พร้อม ID สำหรับรับค่าอัตโนมัติ -->
+          <input type="text" id="udidInput" class="input-box" placeholder="กด GET uu iPhone (Safari)">
+          <!-- ปุ่ม GET ลิงก์ไปยังไฟล์โปรไฟล์ iOS -->
+          <a href="/get_udid.mobileconfig" class="btn-get">GET</a>
         </div>
       </div>
 
-      <button class="btn-submit">เริ่มต้นใช้งาน</button>
-    </div>
+      <button type="submit" class="btn-submit">เริ่มต้นใช้งาน</button>
+    </form>
 
     <div class="instruction">
       <p>ใส่คีย์ &rarr; กด GET uu iPhone/Safari &rarr; ติดตั้งโปรไฟล์ &rarr; กลับมาใช้งาน</p>
       <p>* ห้ามกดใน LINE/Facebook หรือแอปอื่น ๆ &mdash; เปิดด้วย Safari</p>
     </div>
   </div>
+
+  <script>
+    // อ่านค่า UDID จาก URL Parameter แล้วใส่ลงในช่องอัตโนมัติ
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const udid = urlParams.get('udid');
+
+      if (udid) {
+        const udidInput = document.getElementById('udidInput');
+        if (udidInput) {
+          udidInput.value = udid;
+        }
+      }
+    });
+  </script>
 
 </body>
 </html>
